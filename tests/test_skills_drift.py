@@ -42,9 +42,7 @@ def guard_test_from(markdown):
 class SkillsDriftTest(unittest.TestCase):
     def test_the_vue_set_is_shipped_without_tests(self):
         doc = sync_skills.load_manifest()
-        self.assertEqual(["vue-kanon", "kanon-pr-audit", "core-kanon", "typescript-kanon"], doc["skills"])
         self.assertEqual("67b81df4baf32deea8b9996e74ad71e42f963d2c", doc["source"]["commit"])
-        self.assertEqual(set(doc["skills"]), {name.split("/")[0] for name in doc["files"]})
         for name in doc["files"]:
             self.assertFalse(name.endswith(".test.mjs") or "/fixtures/" in name or "/tests/" in name, name)
 
@@ -140,7 +138,7 @@ class SyncTest(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.src, self.skills, self.manifest = (os.path.join(tmp.name, n) for n in ("src", "skills", "manifest.json"))
-        self.write(self.src, sync_skills.STACK_SETS, json.dumps({"exclude": {"dirs": ["fixtures"], "suffixes": [".test.mjs"]}}))
+        self.write_sets({"skills": ["a"]})
         self.write(self.src, "kanon/a/SKILL.md", "# A\r\n")
         self.write(self.src, "kanon/a/references/old.md", "old\n")
         self.write(self.src, "kanon/a/x.test.mjs", "test\n")
@@ -149,7 +147,7 @@ class SyncTest(unittest.TestCase):
         self.git("init", "--quiet")
         self.first = self.commit()
         with open(self.manifest, "w", encoding="utf-8") as f:
-            json.dump({"source": {"repository": "o/r", "commit": ""}, "skills": ["a"], "files": {}}, f)
+            json.dump({"source": {"repository": "o/r", "commit": ""}, "files": {}}, f)
         self.assertEqual([], self.sync(self.first, update=True))
 
     def write(self, root, name, text):
@@ -157,6 +155,10 @@ class SyncTest(unittest.TestCase):
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8", newline="") as f:
             f.write(text)
+
+    def write_sets(self, vue):
+        stacks = {} if vue is None else {"vue": vue}
+        self.write(self.src, sync_skills.STACK_SETS, json.dumps({"exclude": {"dirs": ["fixtures"], "suffixes": [".test.mjs"]}, "stacks": stacks}))
 
     def git(self, *args):
         return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.test", "-c", "commit.gpgsign=false",
@@ -193,6 +195,39 @@ class SyncTest(unittest.TestCase):
         self.assertEqual([], self.sync(second, update=True))
         self.assertEqual(["a/SKILL.md", "a/references/new.md"], sync_skills.on_disk(self.skills))
         self.assertEqual(second, sync_skills.load_manifest(self.manifest)["source"]["commit"])
+
+    def test_an_update_follows_the_vue_entry_when_it_gains_or_loses_a_skill(self):
+        self.write_sets({"skills": ["a"], "siblings": ["b", "a"]})
+        gained = self.commit()
+        stale = {**sync_skills.load_manifest(self.manifest), "source": {"commit": gained}}
+        self.assertEqual([f"b/SKILL.md: manifest and source differ at {gained[:12]}"], sync_skills.source_problems(self.src, stale))
+        self.assertEqual([], self.sync(gained, update=True))
+        self.assertEqual(["a/SKILL.md", "a/references/old.md", "b/SKILL.md"], sync_skills.on_disk(self.skills))
+        self.write_sets({"siblings": ["b"]})
+        self.assertEqual([], self.sync(self.commit(), update=True))
+        self.assertEqual(["b/SKILL.md"], sync_skills.on_disk(self.skills))
+        self.assertEqual(["b/SKILL.md"], list(sync_skills.load_manifest(self.manifest)["files"]))
+
+    def test_a_missing_or_malformed_vue_entry_is_one_line_and_writes_nothing(self):
+        repo = os.path.join(os.path.dirname(self.src), "repo")
+        script = os.path.join(repo, "scripts", "sync-skills.py")
+        os.makedirs(os.path.dirname(script))
+        shutil.copy(SCRIPT, script)
+        manifest = os.path.join(repo, "scripts", "skills-manifest.json")
+        shutil.copy(self.manifest, manifest)
+        before = sync_skills.read_bytes(manifest)
+        cases = [(None, "no `vue` entry"), ([], "no `vue` entry"), ({}, "must be lists"), ({"skills": "a"}, "must be lists"),
+                 ({"skills": ["a"], "siblings": [1]}, "must be lists"), ({"extends": "x", "skills": ["a"]}, "uses `extends`")]
+        for vue, message in cases:
+            with self.subTest(vue=vue):
+                self.write_sets(vue)
+                commit = self.commit()
+                run = subprocess.run([sys.executable, script, "--update", "--skills", self.src, "--ref", commit], capture_output=True, text=True)
+                self.assertEqual(1, run.returncode, run.stdout)
+                self.assertEqual(1, len(run.stderr.splitlines()), run.stderr)
+                self.assertIn(message, run.stderr)
+                self.assertEqual(before, sync_skills.read_bytes(manifest))
+                self.assertFalse(os.path.exists(os.path.join(repo, "template")))
 
 
 if __name__ == "__main__":

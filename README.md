@@ -114,7 +114,7 @@ The rows: `VSEC-xxx-v-html`, `VSFC-029`, `VSFC-030`, `VSFC-005`, `VTOOL-003`, `V
 
 ## Skill copies
 
-`template/.claude/skills/` holds byte-for-byte copies of `vue-kanon`, `kanon-pr-audit`, `core-kanon` and `typescript-kanon` from one pinned commit of codyssey-skills. `scripts/skills-manifest.json` records the commit, the folder list and a hash per file. Test files and fixtures are left out, as the `exclude` entry of `playbooks/scripts/stack-sets.json` says at the pinned commit.
+`template/.claude/skills/` holds byte-for-byte copies of `vue-kanon`, `kanon-pr-audit`, `core-kanon` and `typescript-kanon` from one pinned commit of codyssey-skills. `scripts/skills-manifest.json` records the commit and a hash per file. `playbooks/scripts/stack-sets.json` at that commit says what is copied: the folders of its `vue` entry (`skills` and `siblings`), without the test files and fixtures of its `exclude` entry.
 
 ```
 python3 scripts/sync-skills.py                      # restore the copies from the pinned commit
@@ -122,7 +122,7 @@ python3 scripts/sync-skills.py --check              # offline: exit 1 and list e
 python3 scripts/sync-skills.py --update --ref <sha> # move the pin and rewrite copies and manifest
 ```
 
-The folder list is written by hand. It holds the same skills as the `vue` entry of `stack-sets.json` at the pinned commit (its `skills` and `siblings`). `sync-skills.py` does not read that entry, so compare the two at each re-pin. No Vue rule is active yet at this pin: the rule files of `vue-kanon` are shipped as copies, and the guard rows above are the checks that run.
+The folder list is not kept in this repository, so a new pin brings the skills that the `vue` entry names there. No Vue rule is active yet at this pin: the rule files of `vue-kanon` are shipped as copies, and the guard rows above are the checks that run.
 
 ## Test the template
 

@@ -3,12 +3,6 @@
     "repository": "codysseydev/codyssey-skills",
     "commit": "67b81df4baf32deea8b9996e74ad71e42f963d2c"
   },
-  "skills": [
-    "vue-kanon",
-    "kanon-pr-audit",
-    "core-kanon",
-    "typescript-kanon"
-  ],
   "files": {
     "core-kanon/SKILL.md": "1962db3abacf3b808a85b254c83c669ee763567dbe31e77370836aa6b670d644",
     "core-kanon/references/core.md": "963fe2d6f21cb794f6ae03e810143f6705a3927c60532ba454e1a74962653e0f",

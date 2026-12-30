@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Keep the Kanon skills in template/.claude/skills/ in line with one pinned commit of codysseydev/codyssey-skills.
 
-Every skill file is a byte-for-byte copy. scripts/skills-manifest.json records the pinned commit, the skill folders
-(the only hand-written input) and the sha256 of every file. Test files and fixtures are left out, as the `exclude`
-entry of playbooks/scripts/stack-sets.json says at the pinned commit. Bytes are read from git objects, so a dirty
-checkout never leaks in.
+Every skill file is a byte-for-byte copy. scripts/skills-manifest.json records the pinned commit and the sha256 of
+every file. playbooks/scripts/stack-sets.json at the pinned commit says what is copied: the skill folders of its `vue`
+entry (`skills` and `siblings`), without the test files and fixtures of its `exclude` entry. Bytes are read from git
+objects, so a dirty checkout never leaks in.
 
     python3 scripts/sync-skills.py                   restore every copy from the pinned commit
     python3 scripts/sync-skills.py --check           offline: copies match the manifest, no extra files
@@ -56,9 +56,26 @@ def on_disk(skills_dir):
     return sorted(found)
 
 
-def source_files(repo, commit, folders):
-    """{path under .claude/skills/: bytes} of the skill folders at `commit`. Raises ValueError for a folder with no files."""
-    exclude = json.loads(git("show", f"{commit}:{STACK_SETS}", cwd=repo)).get("exclude", {})
+def skill_folders(sets, where):
+    """The folders of the `vue` entry, each once, as install.mjs installs them. Raises ValueError for a bad entry."""
+    stacks = sets.get("stacks") if isinstance(sets, dict) else None
+    entry = stacks.get("vue") if isinstance(stacks, dict) else None
+    if not isinstance(entry, dict):
+        raise ValueError(f"{where}: no `vue` entry under `stacks`")
+    if "extends" in entry:
+        raise ValueError(f"{where}: the `vue` entry uses `extends`, which sync-skills.py does not read")
+    lists = [entry.get("skills", []), entry.get("siblings", [])]
+    if not all(isinstance(names, list) and all(isinstance(n, str) and n for n in names) for names in lists) or not any(lists):
+        raise ValueError(f"{where}: `skills` and `siblings` of the `vue` entry must be lists of folder names, not both empty")
+    return list(dict.fromkeys(lists[0] + lists[1]))
+
+
+def source_files(repo, commit):
+    """{path under .claude/skills/: bytes} of the `vue` skills at `commit`. Raises ValueError for a bad entry or an empty folder."""
+    where = f"{STACK_SETS} at {commit[:12]}"
+    sets = json.loads(git("show", f"{commit}:{STACK_SETS}", cwd=repo))
+    folders = skill_folders(sets, where)
+    exclude = sets.get("exclude", {})
     dirs, suffixes = set(exclude.get("dirs", [])), tuple(exclude.get("suffixes", []))
     files = {}
     for folder in folders:
@@ -86,7 +103,7 @@ def source_problems(repo, manifest=None):
     """Compares the manifest with the skill folders at the pinned commit."""
     doc = load_manifest() if manifest is None else manifest
     commit = doc["source"]["commit"]
-    want = {n: sha256(data) for n, data in source_files(repo, commit, doc["skills"]).items()}
+    want = {n: sha256(data) for n, data in source_files(repo, commit).items()}
     have = doc["files"]
     return [f"{n}: manifest and source differ at {commit[:12]}" for n in sorted(set(want) | set(have)) if want.get(n) != have.get(n)]
 
@@ -94,7 +111,7 @@ def source_problems(repo, manifest=None):
 def sync(repo, commit, skills_dir=SKILLS, manifest_path=MANIFEST, update=False):
     """Writes the copies from `commit`. Without `update` the manifest is only read and has to match. Returns the problems."""
     doc = load_manifest(manifest_path)
-    files = source_files(repo, commit, doc["skills"])
+    files = source_files(repo, commit)
     if not update:
         problems = source_problems(repo, doc)
         if problems:
@@ -157,7 +174,8 @@ def main(argv=None):
     except subprocess.CalledProcessError as e:
         problems = [f"git {' '.join(e.cmd[1:])} failed: {e.stderr.decode('utf-8', 'replace').strip()}"]
     except ValueError as e:
-        problems = [str(e)]
+        print(e, file=sys.stderr)
+        return 1
     if problems:
         print("\n".join(["The skill copies are not in line with the pin. Run: python3 scripts/sync-skills.py", *problems]), file=sys.stderr)
         return 1
