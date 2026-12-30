@@ -43,7 +43,7 @@ class SkillsDriftTest(unittest.TestCase):
     def test_the_vue_set_is_shipped_without_tests(self):
         doc = sync_skills.load_manifest()
         self.assertEqual(["vue-kanon", "kanon-pr-audit", "core-kanon", "typescript-kanon"], doc["skills"])
-        self.assertEqual("456a57130673a842ad876a394340bd30a6f977cf", doc["source"]["commit"])
+        self.assertEqual("67b81df4baf32deea8b9996e74ad71e42f963d2c", doc["source"]["commit"])
         self.assertEqual(set(doc["skills"]), {name.split("/")[0] for name in doc["files"]})
         for name in doc["files"]:
             self.assertFalse(name.endswith(".test.mjs") or "/fixtures/" in name or "/tests/" in name, name)

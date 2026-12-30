@@ -122,7 +122,7 @@ python3 scripts/sync-skills.py --check              # offline: exit 1 and list e
 python3 scripts/sync-skills.py --update --ref <sha> # move the pin and rewrite copies and manifest
 ```
 
-The folder list is written by hand because `stack-sets.json` has no `vue` entry at the pinned commit. When a `vue` entry is on main, a re-pin can compare the list with it. No Vue rule is active yet at this pin: the rule files of `vue-kanon` are shipped as copies, and the guard rows above are the checks that run.
+The folder list is written by hand. It holds the same skills as the `vue` entry of `stack-sets.json` at the pinned commit (its `skills` and `siblings`). `sync-skills.py` does not read that entry, so compare the two at each re-pin. No Vue rule is active yet at this pin: the rule files of `vue-kanon` are shipped as copies, and the guard rows above are the checks that run.
 
 ## Test the template
 
