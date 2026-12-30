@@ -1,0 +1,46 @@
+{
+  "source": {
+    "repository": "codysseydev/codyssey-skills",
+    "commit": "456a57130673a842ad876a394340bd30a6f977cf"
+  },
+  "skills": [
+    "vue-kanon",
+    "kanon-pr-audit",
+    "core-kanon",
+    "typescript-kanon"
+  ],
+  "files": {
+    "core-kanon/SKILL.md": "1962db3abacf3b808a85b254c83c669ee763567dbe31e77370836aa6b670d644",
+    "core-kanon/references/core.md": "963fe2d6f21cb794f6ae03e810143f6705a3927c60532ba454e1a74962653e0f",
+    "kanon-pr-audit/SKILL.md": "cee86a26769bf75ad9b624c2ea39c3b1597155622932fcf9cf24fcf58ad97202",
+    "kanon-pr-audit/references/auditor-contract.md": "bf87cf11ee118fda26373aec017ead15336dc65f35e52319367170dbad2ac9ab",
+    "kanon-pr-audit/references/fan-out.md": "254c296fec3333d6da4a5007805d7b41ec19ece786c380d06c63476245a444e1",
+    "kanon-pr-audit/references/findings.schema.json": "45710c43dc04d0da3ce4e3cc44b6bb9a7cd878641ece1dd6a83b15ab6afc443a",
+    "kanon-pr-audit/references/runtime-signals.md": "7bada5cc173a9ec4c007b8915bdad461e0b8d54e42f1930a9b6b19fc429b3405",
+    "kanon-pr-audit/scripts/app-router.mjs": "56abe5d9efed795509deabe3028aec3d7d464668ff59e8218f7a17b12956c9c8",
+    "kanon-pr-audit/scripts/changes.mjs": "667c4b1815ca6b93e0707cd077ef06061bbec7148834243c2deb2a4c5448e68d",
+    "kanon-pr-audit/scripts/findings.mjs": "d0f1437bd76119d87bc5b7f34aafd8325d99e6875343aea3557ad08797816a98",
+    "kanon-pr-audit/scripts/node-packages.mjs": "666f0f9d192a91cf96b986ee8d64d992706e60c6b8b04000066719c0bb872869",
+    "kanon-pr-audit/scripts/runtime-signals.mjs": "bb25cb3222d79f13195b202ac3ea9d929f3aadcaa6ba9ea048b759809b8748e8",
+    "kanon-pr-audit/scripts/shown-lines.mjs": "d19647e4e7118b2daeb4c09408ee82b7f303105aa4da33dc0858a72096891625",
+    "kanon-pr-audit/scripts/trial.mjs": "866ea2963119bf42534cd639d3edd75927205ef9dc9d6c7403352349e495de06",
+    "typescript-kanon/SKILL.md": "fb7b4bf36ece896754b404e89ef26912558ba67a098c7632bb7319dacd646fb5",
+    "typescript-kanon/references/index.md": "af38cca1d22f7ca8311e084ac79c53d8cb713fd715899c930606a4a780e9c7fc",
+    "typescript-kanon/references/ts-design.md": "55bbe14ec3c23d33b008f21599fa6d6a839719f76592d55a720d679b6e6dd800",
+    "typescript-kanon/references/ts-tests.md": "c4ebf3643bfa5c24ebc3b022cddc6cf0d06eb7e5452c72e6836177c14874bb4f",
+    "typescript-kanon/references/ts-tooling.md": "9089c515ca145724a4d8cf885ce0af3dd6e4084b12221b21a2b1dff35c6e656a",
+    "typescript-kanon/references/ts-types.md": "4645f980bb85125d466c1293ec9432f3b30c6758e48b81e2e83ce0466c1cf3a7",
+    "vue-kanon/SKILL.md": "99d5f00973d2334578946e82fa317ef613b8f8a497322cd3feceadcd1f335946",
+    "vue-kanon/references/guard-rows.md": "ab258e547119ec745b5bd2100e64e534ef032aa566a97a9661569feb6a1f48d5",
+    "vue-kanon/references/index.md": "71474ddd969b64271a2e243d60e25cbc440215159a73532dfe84c72661a6e9e3",
+    "vue-kanon/references/vue-access.md": "7fb339fdaed9f10144876562552248053e1e9b08097880a640da8c4e38dc407a",
+    "vue-kanon/references/vue-components.md": "55b3e87d13aa61517bf1e0990654ce2be0ac2d44f728d8d0a7a44b5c40b8d65c",
+    "vue-kanon/references/vue-reactivity.md": "295c8cb12f298892fc98ad3b2582ca7f2d66bf9f30258a5da64e3ee569a9eda9",
+    "vue-kanon/references/vue-routing.md": "111466c150e223775a68b4c896ebaab76d48868c37c19b71d078dac69214b769",
+    "vue-kanon/references/vue-security.md": "5bb79da91d214f8b1672c84a8b77aaf18ed0753b5aa699d9447c5cdf6ad0484a",
+    "vue-kanon/references/vue-state.md": "9383bb85eea991bdbe82efb6d7be3eb9556e8171f4acc90452841b80f6fab644",
+    "vue-kanon/references/vue-testing.md": "c7e9717ae3af9f9cbe61f32f585dcff83a70211df859c25deaca3f052ad4689f",
+    "vue-kanon/references/vue-tooling.md": "e898d4c21ece176eba2257d396821cb71dbdcd3c5825364cd043463c7ed4ff81",
+    "vue-kanon/references/vue-ui.md": "da4884bce774059878e9c5b2655a8497eb993aeff4a9873235155f033f2fb1de"
+  }
+}

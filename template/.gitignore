@@ -1,0 +1,12 @@
+# Anchored with a leading slash: a product module may be called Coverage or Dist.
+# node_modules is not anchored, because tools/vue-tsc has its own.
+node_modules/
+/dist/
+/dist-e2e/
+/coverage/
+/test-results/
+/playwright-report/
+*.tsbuildinfo
+.DS_Store
+.env*
+!.env.example

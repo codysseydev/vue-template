@@ -1,0 +1,10 @@
+{
+  "name": "vue-tsc-tool",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "vue-tsc": "3.4.5"
+  }
+}

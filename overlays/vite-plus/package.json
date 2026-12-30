@@ -1,0 +1,52 @@
+{
+  "name": "{{PRODUCT_SLUG}}-frontend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview",
+    "typecheck": "pnpm --filter vue-tsc-tool exec vue-tsc --noEmit -p ../../tsconfig.json",
+    "lint": "vp lint",
+    "format": "vp fmt",
+    "check": "vp check --deny-warnings && knip",
+    "knip": "knip",
+    "test": "vp test run",
+    "e2e": "playwright test",
+    "prepare": "vp config"
+  },
+  "dependencies": {
+    "@tanstack/vue-form": "^1.33.6",
+    "@tanstack/vue-query": "^5.109.0",
+    "pinia": "^4.1.1",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vue/test-utils": "^2.6.0",
+    "jsdom": "^31.3.0",
+    "knip": "^6.59.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "7.1.2",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26.x",
+      "onFail": "error"
+    }
+  },
+  "engines": {
+    "node": "26.x"
+  },
+  "packageManager": "pnpm@12.31.0"
+}

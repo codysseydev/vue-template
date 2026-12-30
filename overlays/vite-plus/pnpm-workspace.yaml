@@ -1,0 +1,24 @@
+packages:
+  - tools/*
+# One day: a hijacked release is usually pulled within hours.
+minimumReleaseAge: 1440
+allowBuilds:
+  # vue-demi has an install script that picks a Vue version. Nothing here needs it.
+  vue-demi: false
+# Written by `vp migrate` and kept as written (VTOOL-014). Vite+ pins its own Vite, Vitest, Oxlint and Oxfmt: see
+# "Vite+" in the README of the vue-template repository to move them.
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
+  vite-plus: 1.12.0
+overrides:
+  vite@*: 'catalog:'
+update:
+  # typescript and vue-tsc are moved by hand, together (VTOOL-003). See "Updating the pins" in README.md.
+  # node is the devEngines runtime: `pnpm update --latest` would rewrite its "26.x" to an exact version (VTOOL-013).
+  ignoreDeps:
+    - typescript
+    - vue-tsc
+    - node
+# vue-router ships agent skills that pnpm would ask to approve. This project takes its skills from .claude/skills.
+skills:
+  dirs: []

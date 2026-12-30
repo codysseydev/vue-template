@@ -1,0 +1,44 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories:
+      - /
+    schedule:
+      interval: weekly
+    # typescript and vue-tsc move by hand, together: vue-tsc does not run on the TypeScript 7 of the app
+    # (VTOOL-003). Dependabot would open a pull request for one of them alone.
+    # vite and vite-plus move by hand, together: `vite` in the catalog is an alias of the Vite that vite-plus
+    # was built with, and Vite+ pins its own Oxlint, Oxfmt and Vitest.
+    ignore:
+      - dependency-name: typescript
+      - dependency-name: vue-tsc
+      - dependency-name: vite
+      - dependency-name: vite-plus
+    # The first matching group wins, so the specific groups come before the catch-all.
+    groups:
+      vue:
+        patterns:
+          - 'vue'
+          - 'vue-router'
+          - 'pinia'
+          - '@vitejs/plugin-vue'
+          - '@vue/*'
+      tanstack:
+        patterns:
+          - '@tanstack/*'
+      tailwind:
+        patterns:
+          - 'tailwindcss'
+          - '@tailwindcss/*'
+      playwright:
+        patterns:
+          - '@playwright/*'
+          - '@axe-core/*'
+      all-others:
+        patterns:
+          - '*'
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

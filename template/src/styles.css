@@ -1,0 +1,96 @@
+/* Tailwind scans src/ only, so docs and skill files never add classes. */
+@import 'tailwindcss' source('./');
+
+/* The design tokens (VUI-001). The default palette is removed, so a color utility names a token or fails to build.
+   Every color is a plain hex value, so styles.test.ts can compute the contrast of each pair (VUI-032). */
+@theme {
+  --color-*: initial;
+
+  /* Surfaces */
+  --color-surface: #ffffff;
+  --color-surface-raised: #f1f5f9;
+  --color-skeleton: #e2e8f0;
+  --color-subtle: #64748b;
+  --color-danger-surface: #fef2f2;
+
+  /* Text roles (VUI-004): strong for headings and links, body for reading text, muted for secondary text */
+  --color-strong: #0f172a;
+  --color-body: #1e293b;
+  --color-muted: #475569;
+  --color-danger: #b91c1c;
+
+  /* Actions */
+  --color-accent: #1d4ed8;
+  --color-accent-hover: #1e40af;
+  --color-on-accent: #ffffff;
+  --color-focus: #1d4ed8;
+
+  /* Corner radius roles (VUI-002) */
+  --radius-control: 0.5rem;
+  --radius-surface: 0.75rem;
+
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    font-family: var(--font-sans);
+    font-size: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-surface);
+    color: var(--color-body);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  /* Heading sizes live here, so no page sets a size of its own (VUI-010). */
+  h1 {
+    color: var(--color-strong);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  a {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  /* The one keyboard focus style of the app (VUI-021). */
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* The skip link is visible only while it has focus. */
+  .skip-link {
+    position: absolute;
+    left: 0.5rem;
+    top: -4rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-control);
+    background-color: var(--color-surface);
+    color: var(--color-strong);
+    font-weight: 600;
+  }
+
+  .skip-link:focus-visible {
+    top: 0.5rem;
+  }
+
+  /* The one reduced-motion rule (VUI-024). */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

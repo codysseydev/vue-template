@@ -1,0 +1,17 @@
+packages:
+  - tools/*
+# One day: a hijacked release is usually pulled within hours.
+minimumReleaseAge: 1440
+allowBuilds:
+  # vue-demi has an install script that picks a Vue version. Nothing here needs it.
+  vue-demi: false
+update:
+  # typescript and vue-tsc are moved by hand, together (VTOOL-003). See "Updating the pins" in README.md.
+  # node is the devEngines runtime: `pnpm update --latest` would rewrite its "26.x" to an exact version (VTOOL-013).
+  ignoreDeps:
+    - typescript
+    - vue-tsc
+    - node
+# vue-router ships agent skills that pnpm would ask to approve. This project takes its skills from .claude/skills.
+skills:
+  dirs: []

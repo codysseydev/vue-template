@@ -1,0 +1,49 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories:
+      - /
+    schedule:
+      interval: weekly
+    # typescript and vue-tsc move by hand, together: vue-tsc does not run on the TypeScript 7 of the app
+    # (VTOOL-003). Dependabot would open a pull request for one of them alone.
+    ignore:
+      - dependency-name: typescript
+      - dependency-name: vue-tsc
+    # The first matching group wins, so the specific groups come before the catch-all.
+    groups:
+      oxc:
+        patterns:
+          - 'oxlint'
+          - 'oxlint-tsgolint'
+          - 'oxfmt'
+      vue:
+        patterns:
+          - 'vue'
+          - 'vue-router'
+          - 'pinia'
+          - '@vitejs/plugin-vue'
+          - '@vue/*'
+      tanstack:
+        patterns:
+          - '@tanstack/*'
+      tailwind:
+        patterns:
+          - 'tailwindcss'
+          - '@tailwindcss/*'
+      vite:
+        patterns:
+          - 'vite'
+          - 'vitest'
+      playwright:
+        patterns:
+          - '@playwright/*'
+          - '@axe-core/*'
+      all-others:
+        patterns:
+          - '*'
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

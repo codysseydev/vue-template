@@ -1,0 +1,3 @@
+{
+  "delete": [".oxlintrc.json", ".oxfmtrc.json"]
+}

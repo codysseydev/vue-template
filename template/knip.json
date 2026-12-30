@@ -1,0 +1,19 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": ["src/main.ts", "e2e/**/*.spec.ts", "test/**/*.test.ts"],
+      "project": [
+        "src/**/*.{ts,vue,css}",
+        "e2e/**/*.ts",
+        "test/**/*.ts",
+        "vite/**/*.ts",
+        "*.config.ts"
+      ],
+      "ignoreDependencies": ["@tanstack/vue-form"]
+    },
+    "tools/vue-tsc": {
+      "ignoreDependencies": ["vue-tsc"]
+    }
+  }
+}
