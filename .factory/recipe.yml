@@ -2,9 +2,9 @@ version: 1
 setup: []
 checks:
   - name: unit
-    run: python3 -m unittest discover -s tests
+    run: python3 -m unittest tests.test_new_repo tests.test_overlay_drift
   - name: drift
-    run: python3 scripts/sync-skills.py --check
+    run: python3 -m unittest tests.test_skills_drift
   - name: gates
     run: VUE_TEMPLATE_GATES=1 python3 -m unittest tests.test_gates -v
 teardown: []
