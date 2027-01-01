@@ -694,14 +694,6 @@ class RealTemplateTest(unittest.TestCase):
             self.assertEqual(2, bad.returncode, kwargs)
             self.assertFalse(os.path.exists(args["--target"]))
 
-    def test_the_vite_plus_flag_exits_2_when_the_template_has_no_overlay_yet(self):
-        if os.path.isdir(os.path.join(REPO, "overlays", "vite-plus")):
-            self.skipTest("overlays/vite-plus exists; the gate run covers it")
-        bad = subprocess.run([sys.executable, SCRIPT, "--name", "X", "--slug", "x", "--pitch", "One line.", "--target",
-                              os.path.join(self.tmp.name, "vp"), "--vite-plus"], capture_output=True, text=True)
-        self.assertEqual(2, bad.returncode)
-        self.assertIn("overlays/vite-plus/", bad.stderr)
-
 
 class RepositoryTextTest(unittest.TestCase):
     """Rules about every file of this repository, the skill copies included: the issue greps the whole repository."""

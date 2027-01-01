@@ -51,9 +51,14 @@ class RecipeShapeTest(unittest.TestCase):
     def test_the_root_recipe_has_unit_drift_and_gates_and_only_gates_starts_the_gate_run(self):
         steps = {name: command for _, name, command in parse_recipe(os.path.join(REPO, ".factory", "recipe.yml"))}
         self.assertEqual(["unit", "drift", "gates"], list(steps))
-        self.assertEqual("python3 -m unittest discover -s tests", steps["unit"])
-        self.assertEqual("python3 scripts/sync-skills.py --check", steps["drift"])
+        self.assertEqual("python3 -m unittest tests.test_new_repo tests.test_overlay_drift", steps["unit"])
+        self.assertEqual("python3 -m unittest tests.test_skills_drift", steps["drift"])
         self.assertEqual("VUE_TEMPLATE_GATES=1 python3 -m unittest tests.test_gates -v", steps["gates"])
+
+    def test_every_test_file_is_named_by_exactly_one_check_of_the_root_recipe(self):
+        commands = " ".join(command for section, _, command in parse_recipe(os.path.join(REPO, ".factory", "recipe.yml")) if section == "checks")
+        files = [name[:-3] for name in os.listdir(os.path.join(REPO, "tests")) if re.fullmatch(r"test_\w+\.py", name)]
+        self.assertEqual(sorted(files), sorted(re.findall(r"\btests\.(test_\w+)", commands)))
 
     def test_the_recipe_of_a_product_has_install_typecheck_check_test_and_build_in_order(self):
         names = [name for _, name, _ in parse_recipe(os.path.join(REPO, "template", ".factory", "recipe.yml"))]

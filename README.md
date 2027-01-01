@@ -88,7 +88,7 @@ The script applies `overlays/vite-plus/` after `template/` and before the module
 2. Pick a version: `npm view vite-plus version`. Read the Vite it needs: `npm view vite-plus@<version> dependencies.vite`.
 3. Write both in `pnpm-workspace.yaml` under `catalog`: `vite-plus` is the version and `vite` is the alias that the last command printed. Keep `overrides` as it is.
 4. Run `pnpm install`, then `pnpm typecheck`, `pnpm check`, `pnpm test`, `pnpm build` and `pnpm e2e`. Run `pnpm exec vp --version` to read the tool versions.
-5. Copy `pnpm-workspace.yaml` and `pnpm-lock.yaml` into `overlays/vite-plus/`, and write the new versions in the paragraph above this list and in `tests/test_overlay_drift.py`. Run both test commands of "Test the template".
+5. Copy `pnpm-workspace.yaml` and `pnpm-lock.yaml` into `overlays/vite-plus/`, and write the new versions in the paragraph above this list and in `tests/test_overlay_drift.py`. Run the commands of "Test the template".
 
 ### Refresh the second lockfile
 
@@ -127,11 +127,12 @@ The folder list is not kept in this repository, so a new pin brings the skills t
 ## Test the template
 
 ```
-python3 -m unittest discover -s tests
+python3 -m unittest tests.test_new_repo tests.test_overlay_drift
+python3 -m unittest tests.test_skills_drift
 VUE_TEMPLATE_GATES=1 python3 -m unittest tests.test_gates -v
 ```
 
-The first command needs neither Node nor the network for the script and the text checks. It fetches the pinned commit of codyssey-skills once, into `.cache/`, and skips that comparison when the network is not there. Set `KANON_SKILLS_DIR` to a checkout to avoid the fetch. The second generates a product with two modules in a temp directory, runs every step of its `.factory/recipe.yml`, checks that a second `pnpm install --frozen-lockfile` leaves the lockfiles alone, and plants one violation per guard row, a stale allowlist entry, an entry without a reason, a duplicate id and a type error in a script and in a template. It needs Node 26, pnpm and the network. The same checks run on a `--vite-plus` product, with the pre-commit hook and a product inside another repository on top. The product's own end-to-end check uses port 3100.
+These are the checks of `.factory/recipe.yml`: `unit`, `drift` and `gates`, and a new test file has to be added there. `unit` needs neither Node nor the network. `drift` fetches the pinned commit of codyssey-skills once, into `.cache/`, and skips that comparison when the network is not there. Set `KANON_SKILLS_DIR` to a checkout to avoid the fetch. `gates` generates a product with two modules in a temp directory, runs every step of its `.factory/recipe.yml`, checks that a second `pnpm install --frozen-lockfile` leaves the lockfiles alone, and plants one violation per guard row, a stale allowlist entry, an entry without a reason, a duplicate id and a type error in a script and in a template. It needs Node 26, pnpm and the network. The same checks run on a `--vite-plus` product, with the pre-commit hook and a product inside another repository on top. The product's own end-to-end check uses port 3100.
 
 ## Prove the recipe
 
